@@ -1,392 +1,966 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f8fafc">
-  <meta name="description" content="Plataforma en reconstrucción. Vuelve pronto.">
-  <title>Mantenimiento · Reconstrucción</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <!-- ═══════════════════════════════════════════════════════════
+         META BÁSICO Y CHARSET
+    ════════════════════════════════════════════════════════════ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="content-language" content="es">
 
-    :root {
-      --color-bg-start: rgba(226, 240, 255, 0.5);
-      --color-bg-end: rgba(248, 250, 252, 0.98);
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --card-border: rgba(255, 255, 255, 0.75);
-      --text-primary: #0a0f1c;
-      --text-secondary: #1e2a44;
-      --text-muted: #475569;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.12);
-      --accent-border: rgba(37, 99, 235, 0.25);
-      --shadow-card: 0 30px 55px -20px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.02);
-      --transition-default: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    }
+    <!-- ═══════════════════════════════════════════════════════════
+         SEO Y METADATOS
+    ════════════════════════════════════════════════════════════ -->
+    <title>Contactos Anónimos — Conecta sin límites | Chat Anónimo</title>
+    <meta name="description" content="Plataforma de contactos anónimos. Genera números móviles cubanos reales para chatear de forma segura y privada en WhatsApp y Telegram.">
+    <meta name="keywords" content="contactos anónimos, números móviles, WhatsApp, Telegram, chat privado, Cuba, contactos seguros">
+    <meta name="author" content="Contactos Anónimos">
+    <meta name="creator" content="Contactos Anónimos">
+    <meta name="publisher" content="Contactos Anónimos">
+    <meta name="theme-color" content="#03060c">
+    <meta name="color-scheme" content="dark">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="revisit-after" content="7 days">
+    <meta name="rating" content="general">
+    <meta name="language" content="Spanish">
+    <meta name="distribution" content="global">
 
-    body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
-      background: #f1f5f9;
-      color: var(--text-primary);
-      line-height: 1.4;
-      min-height: 100vh;
-      position: relative;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-    }
+    <!-- ═══════════════════════════════════════════════════════════
+         OPEN GRAPH
+    ════════════════════════════════════════════════════════════ -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Contactos Anónimos — Conecta sin límites">
+    <meta property="og:description" content="Plataforma de contactos anónimos. Millones de números móviles para chatear de forma segura y privada.">
+    <meta property="og:url" content="https://cuentabaneadatemp.github.io/web/">
+    <meta property="og:site_name" content="Contactos Anónimos">
+    <meta property="og:image" content="https://cuentabaneadatemp.github.io/web/src/assets/img/favicon.svg">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
-    .bg-ambient {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background: radial-gradient(circle at 30% 15%, var(--color-bg-start), var(--color-bg-end) 80%);
-    }
+    <!-- ═══════════════════════════════════════════════════════════
+         TWITTER CARDS
+    ════════════════════════════════════════════════════════════ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contactos Anónimos — Conecta sin límites">
+    <meta name="twitter:description" content="Plataforma de contactos anónimos. Millones de números móviles para chatear de forma segura y privada.">
+    <meta name="twitter:image" content="https://cuentabaneadatemp.github.io/web/src/assets/img/favicon.svg">
+    <meta name="twitter:creator" content="@contactosanonimos">
+    <meta name="twitter:site" content="@contactosanonimos">
 
-    .bg-ambient::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle at 1px 1px, rgba(37, 99, 235, 0.08) 1.2px, transparent 1.2px);
-      background-size: 28px 28px;
-      pointer-events: none;
-      opacity: 0.7;
-    }
+    <!-- ═══════════════════════════════════════════════════════════
+         SEGURIDAD: Content Security Policy
+    ════════════════════════════════════════════════════════════ -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   script-src 'self' https://cdnjs.cloudflare.com;
+                   style-src  'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+                   font-src   https://cdnjs.cloudflare.com https://fonts.gstatic.com;
+                   img-src    'self' data: https:;
+                   connect-src 'self' https://ipwho.is https://ipapi.co;
+                   frame-ancestors 'none';
+                   base-uri 'self';
+                   form-action 'self';">
 
-    .main-container {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(1rem, 5vw, 2.8rem);
-      position: relative;
-      z-index: 2;
-    }
+    <!-- ═══════════════════════════════════════════════════════════
+         SEGURIDAD: Headers adicionales
+    ════════════════════════════════════════════════════════════ -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(self)">
 
-    .card {
-      max-width: 760px;
-      width: 100%;
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: clamp(2rem, 6vw, 3rem);
-      box-shadow: var(--shadow-card);
-      border: 1px solid var(--card-border);
-      padding: clamp(1.8rem, 5vw, 3.2rem) clamp(1.5rem, 5vw, 2.5rem);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      will-change: transform;
-    }
+    <!-- ═══════════════════════════════════════════════════════════
+         FAVICON E ICONOS
+    ════════════════════════════════════════════════════════════ -->
+    <link rel="icon" type="image/svg+xml" href="src/assets/img/favicon.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="src/assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="src/assets/img/pwa_icons/apple-touch-icon.png">
+    <link rel="mask-icon" href="src/assets/img/favicon.svg" color="#25D366">
 
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 40px 65px -22px rgba(0, 0, 0, 0.25);
-      border-color: rgba(255, 255, 255, 0.9);
-    }
+    <!-- ═══════════════════════════════════════════════════════════
+         PWA: Web App Manifest
+    ════════════════════════════════════════════════════════════ -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Contactos Anónimos">
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      background: var(--accent-soft);
-      backdrop-filter: blur(4px);
-      padding: 0.5rem 1.4rem;
-      border-radius: 200px;
-      width: fit-content;
-      font-size: clamp(0.75rem, 3.5vw, 0.9rem);
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 2rem;
-      border: 1px solid var(--accent-border);
-      letter-spacing: -0.2px;
-      transition: var(--transition-default);
-    }
+    <!-- ═══════════════════════════════════════════════════════════
+         FUENTES E ICONOS
+    ════════════════════════════════════════════════════════════ -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plh7eqjFgOtHSmom7B5/8kMxAeGgA=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer">
 
-    .badge-pulse {
-      animation: subtlePulse 0.35s ease-out;
-    }
+    <!-- ═══════════════════════════════════════════════════════════
+         ESTILOS
+    ════════════════════════════════════════════════════════════ -->
+    <link rel="stylesheet" href="src/assets/css/main.css">
+    <link rel="stylesheet" href="src/assets/css/premium.css">
+    <link rel="stylesheet" href="src/assets/css/animations.css">
+    <link rel="stylesheet" href="src/assets/css/menu.css">
+    <link rel="stylesheet" href="src/assets/css/pwa.css">
+    <link rel="stylesheet" href="src/assets/css/beta.css">
 
-    @keyframes subtlePulse {
-      0% {
-        transform: scale(1);
-        background: var(--accent-soft);
-      }
-      50% {
-        transform: scale(1.02);
-        background: rgba(37, 99, 235, 0.2);
-        border-color: rgba(37, 99, 235, 0.45);
-      }
-      100% {
-        transform: scale(1);
-        background: var(--accent-soft);
-      }
+    <!-- ═══════════════════════════════════════════════════════════
+         SCHEMA.ORG (JSON-LD)
+    ════════════════════════════════════════════════════════════ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Contactos Anónimos",
+      "description": "Plataforma de contactos anónimos para chatear de forma segura y privada.",
+      "url": "https://cuentabaneadatemp.github.io/web/",
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "Web, PWA",
+      "browserRequirements": "Requires JavaScript enabled",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "Contactos Anónimos",
+        "url": "https://cuentabaneadatemp.github.io/web/"
+      },
+      "image": "https://cuentabaneadatemp.github.io/web/src/assets/img/favicon.svg",
+      "inLanguage": ["es", "en"],
+      "isAccessibleForFree": true
     }
+    </script>
 
-    .status-badge i {
-      font-size: 0.85em;
-      opacity: 0.9;
-      transition: transform 0.2s;
-    }
-
-    .status-badge:hover .fa-cog {
-      animation: spinSoft 2s linear infinite;
-    }
-
-    @keyframes spinSoft {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .hero-title {
-      font-size: clamp(2.2rem, 8vw, 3.8rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #0a0f1c 0%, #1e293b 95%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      line-height: 1.2;
-      margin-bottom: 1.25rem;
-    }
-
-    .description {
-      font-size: clamp(1rem, 4vw, 1.2rem);
-      color: var(--text-secondary);
-      font-weight: 450;
-      line-height: 1.5;
-      max-width: 92%;
-      margin-bottom: 2rem;
-    }
-
-    .progress-section {
-      margin: 1.6rem 0 1.8rem;
-      width: 100%;
-    }
-
-    .progress-track {
-      background: rgba(0, 0, 0, 0.06);
-      border-radius: 100px;
-      height: 5px;
-      width: 100%;
-      overflow: hidden;
-      box-shadow: inset 0 1px 1px rgba(0,0,0,0.02);
-    }
-
-    .progress-bar-animated {
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), #7c3aed, var(--accent));
-      background-size: 200% 100%;
-      border-radius: 100px;
-      animation: shimmerMove 2.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes shimmerMove {
-      0% {
-        width: 18%;
-        background-position: 0% 50%;
-      }
-      50% {
-        width: 62%;
-        background-position: 100% 50%;
-      }
-      100% {
-        width: 38%;
-        background-position: 0% 50%;
-      }
-    }
-
-    .eta-note {
-      font-size: 0.7rem;
-      color: #5b6e8c;
-      margin-top: 1.2rem;
-      display: inline-block;
-      letter-spacing: -0.2px;
-    }
-
-    @keyframes fadeUp {
-      0% {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .card > * {
-      animation: fadeUp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
-    }
-
-    .status-badge { animation-delay: 0.02s; }
-    .hero-title { animation-delay: 0.07s; }
-    .description { animation-delay: 0.12s; }
-    .progress-section { animation-delay: 0.17s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .card:hover {
-        transform: none;
-      }
-      .progress-bar-animated {
-        animation: none;
-        width: 35%;
-        background: var(--accent);
-      }
-      .status-badge:hover .fa-cog {
-        animation: none;
-      }
-      .badge-pulse {
-        animation: none;
-      }
-    }
-
-    @media (max-width: 550px) {
-      .description {
-        max-width: 100%;
-      }
-      .card {
-        padding: 1.8rem 1.5rem;
-      }
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 8px;
-    }
-
-    @media (forced-colors: active) {
-      .status-badge {
-        border: 2px solid ButtonText;
-      }
-      .progress-track {
-        border: 1px solid CanvasText;
-      }
-    }
-  </style>
+    <!-- ── Scripts de Internacionalización ──────────────────── -->
+    <script src="src/assets/js/i18n.js" defer></script>
 </head>
+
 <body>
-<div class="bg-ambient" aria-hidden="true"></div>
-<div class="main-container">
-  <main class="card" role="main" aria-labelledby="main-title">
-    <div class="status-badge" aria-live="polite" aria-label="Estado de la plataforma">
-      <i class="fas fa-cog fa-fw" aria-hidden="true"></i>
-      <span id="dynamicStatusText">RECONSTRUCCIÓN EN PROGRESO</span>
-      <i class="fas fa-sync-alt fa-fw" aria-hidden="true"></i>
-    </div>
 
-    <h1 id="main-title" class="hero-title">
-      Plataforma en<br>reconstrucción
-    </h1>
-    
-    <p class="description">
-      Renovación total. Vuelve pronto.
-    </p>
-
-    <div class="progress-section" aria-hidden="true">
-      <div class="progress-track">
-        <div class="progress-bar-animated"></div>
-      </div>
-      <div class="eta-note">
-        <i class="fas fa-code-branch" aria-hidden="true"></i> optimización activa · fase oficial (MODO BETA)
-      </div>
-    </div>
-  </main>
+<!-- ── Indicador Offline ──────────────────────────────────── -->
+<div id="offlineIndicator" class="offline-indicator" role="status" aria-live="polite">
+    <i class="fas fa-wifi-slash" aria-hidden="true"></i>
+    <span>Sin conexión — Modo offline</span>
 </div>
 
-<script>
-  (function() {
-    "use strict";
-    
-    const statusSpan = document.getElementById('dynamicStatusText');
-    const badgeElement = document.querySelector('.status-badge');
-    
-    const rotatingMessages = [
-      "RECONSTRUCCIÓN EN PROGRESO",
-      "MEJORANDO INTERFAZ Y UX",
-      "MIGRANDO A ARQUITECTURA ÁGIL",
-      "OPTIMIZACIÓN DE RENDIMIENTO",
-      "FASE FINAL: PULIENDO DETALLES",
-      "NUEVAS FUNCIONALIDADES PRONTO"
-    ];
-    
-    let currentIndex = 0;
-    let intervalId = null;
-    let isPageVisible = true;
-    
-    function updateStatusTextSmooth() {
-      if (!statusSpan || !badgeElement) return;
-      
-      const nextIndex = (currentIndex + 1) % rotatingMessages.length;
-      const newMessage = rotatingMessages[nextIndex];
-      
-      badgeElement.classList.add('badge-pulse');
-      statusSpan.textContent = newMessage;
-      currentIndex = nextIndex;
-      
-      setTimeout(() => {
-        if (badgeElement) {
-          badgeElement.classList.remove('badge-pulse');
-        }
-      }, 350);
-    }
-    
-    function startRotation() {
-      if (intervalId) clearInterval(intervalId);
-      intervalId = setInterval(() => {
-        if (isPageVisible && statusSpan && document.body) {
-          updateStatusTextSmooth();
-        }
-      }, 4200);
-    }
-    
-    function handleVisibilityChange() {
-      isPageVisible = !document.hidden;
-      if (!isPageVisible) {
-        if (intervalId) {
-          clearInterval(intervalId);
-          intervalId = null;
-        }
-      } else {
-        if (!intervalId) {
-          startRotation();
-        }
-      }
-    }
-    
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => {
-        startRotation();
-        document.addEventListener('visibilitychange', handleVisibilityChange);
-      });
-    } else {
-      startRotation();
-      document.addEventListener('visibilitychange', handleVisibilityChange);
-    }
-    
-    window.addEventListener('beforeunload', () => {
-      if (intervalId) {
-        clearInterval(intervalId);
-        intervalId = null;
-      }
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    });
-  })();
-</script>
+<!-- ═══════════════════════════════════════════════════════════
+     OVERLAY DEL MENÚ (fondo oscuro)
+════════════════════════════════════════════════════════════ -->
+<div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MENÚ LATERAL PRINCIPAL
+════════════════════════════════════════════════════════════ -->
+<nav id="mainMenu"
+     class="main-menu"
+     role="navigation"
+     aria-label="Menú principal"
+     aria-hidden="true">
+
+    <div class="menu-header">
+        <div class="menu-brand">
+            <img src="src/assets/img/favicon.svg"
+                 alt="Contactos Anónimos"
+                 class="menu-brand-icon"
+                 width="36" height="36">
+            <div class="menu-brand-text">
+                <span class="menu-brand-name">Contactos Anónimos</span>
+                <span class="menu-brand-version">v4.0 PWA</span>
+            </div>
+        </div>
+        <button id="closeMenuBtn"
+                class="menu-close-btn"
+                type="button"
+                aria-label="Cerrar menú">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <!-- Secciones del menú -->
+    <div class="menu-body">
+
+        <!-- Sección: Principal -->
+        <div class="menu-section">
+            <span class="menu-section-label" data-i18n="menu.section.main">Principal</span>
+            <ul class="menu-list" role="list">
+                <li>
+                    <button class="menu-item menu-item--active"
+                            data-section="contacts"
+                            type="button"
+                            aria-current="page">
+                        <i class="fas fa-address-book" aria-hidden="true"></i>
+                        <span data-i18n="menu.contacts">Contactos</span>
+                        <span class="menu-badge" id="menuContactsBadge">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item"
+                            data-section="generator"
+                            type="button">
+                        <i class="fas fa-random" aria-hidden="true"></i>
+                        <span data-i18n="menu.generator">Generador</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item"
+                            data-section="favorites"
+                            type="button">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <span data-i18n="menu.favorites">Favoritos</span>
+                        <span class="menu-badge menu-badge--accent" id="menuFavsBadge">0</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sección: Apariencia -->
+        <div class="menu-section">
+            <span class="menu-section-label" data-i18n="menu.section.appearance">Apariencia</span>
+            <ul class="menu-list" role="list">
+                <li>
+                    <button class="menu-item"
+                            data-section="themes"
+                            type="button">
+                        <i class="fas fa-palette" aria-hidden="true"></i>
+                        <span data-i18n="menu.themes">Temas Visuales</span>
+                        <i class="fas fa-chevron-right menu-arrow" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item"
+                            data-section="language"
+                            type="button">
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                        <span data-i18n="menu.language">Idioma</span>
+                        <span class="menu-badge menu-badge--lang" id="menuLangBadge">ES</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sección: Herramientas -->
+        <div class="menu-section">
+            <span class="menu-section-label" data-i18n="menu.section.tools">Herramientas</span>
+            <ul class="menu-list" role="list">
+                <li>
+                    <button class="menu-item"
+                            data-section="settings"
+                            type="button">
+                        <i class="fas fa-sliders-h" aria-hidden="true"></i>
+                        <span data-i18n="menu.settings">Configuración</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item"
+                            data-section="beta"
+                            type="button">
+                        <i class="fas fa-flask" aria-hidden="true"></i>
+                        <span data-i18n="menu.beta">Modo Beta</span>
+                        <span class="menu-badge menu-badge--beta">BETA</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item"
+                            data-section="stats"
+                            type="button">
+                        <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                        <span data-i18n="menu.stats">Estadísticas</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sección: Información -->
+        <div class="menu-section">
+            <span class="menu-section-label" data-i18n="menu.section.info">Información</span>
+            <ul class="menu-list" role="list">
+                <li>
+                    <button class="menu-item"
+                            data-section="privacy"
+                            type="button">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        <span data-i18n="menu.privacy">Privacidad</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item"
+                            data-section="terms"
+                            type="button">
+                        <i class="fas fa-file-contract" aria-hidden="true"></i>
+                        <span data-i18n="menu.terms">Términos de Uso</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Footer del menú -->
+    <div class="menu-footer">
+        <div class="menu-footer-version">
+            <i class="fas fa-circle pwa-status-dot" aria-hidden="true"></i>
+            <span id="menuPWAStatusText">Web</span>
+        </div>
+        <div class="menu-footer-copy">
+            &copy; 2025 CA
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTENEDOR PRINCIPAL
+════════════════════════════════════════════════════════════ -->
+<div class="container">
+
+    <!-- ── Header ────────────────────────────────────────────── -->
+    <header class="hero-banner">
+        <div class="css-logo" title="Doble toque para desactivar Modo Beta">
+            <img src="src/assets/img/favicon.svg" alt="Logo" class="logo-icon-img">
+            <span class="logo-text">Contactos Anónimos</span>
+        </div>
+        <div class="banner-title">
+            <h1>
+                <span class="brand-tag">BETA</span>
+                <span class="brand-subtitle">Conecta sin límites</span>
+            </h1>
+            <div class="banner-sub">
+                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                <span data-i18n="header.secure">Seguro • Privado • Anónimo</span>
+            </div>
+        </div>
+
+        <!-- Controles rápidos -->
+        <div class="header-controls">
+            <button id="openMenuBtnDesktop" class="btn btn--outline menu-btn-desktop" type="button">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+                <span data-i18n="btn.menu">Menú</span>
+            </button>
+            <button id="langToggle" class="btn btn--outline lang-btn" type="button">
+                <i class="fas fa-globe" aria-hidden="true"></i>
+                <span id="langLabel">ES</span>
+            </button>
+            <button id="betaToggle" class="btn btn--outline beta-btn" type="button">
+                <i class="fas fa-flask" aria-hidden="true"></i>
+                <span data-i18n="btn.beta">Beta</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Botón hamburguesa (móvil) -->
+    <button id="openMenuBtn" class="menu-toggle-btn" type="button" aria-label="Abrir menú">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+    </button>
+
+    <!-- ── SECCIONES DE LA APP ────────────────────────────────── -->
+    <main id="appContent">
+
+        <!-- ── SECCIÓN: Contactos (Principal) ──────────────────── -->
+        <section id="section-contacts" class="app-section app-section--active" aria-labelledby="contactsTitle">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="section-title" id="contactsTitle">
+                        <i class="fas fa-address-book" aria-hidden="true"></i>
+                        <span data-i18n="menu.contacts">Contactos Recientes</span>
+                    </h2>
+                    <div class="card-badge" id="numbersCounter" aria-live="polite">0 números</div>
+                </div>
+
+                <div class="section-content">
+                    <!-- Filtros y Búsqueda -->
+                    <div class="filters-bar">
+                        <div class="search-box">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <input type="text" id="searchInput" placeholder="Buscar número..." data-i18n="[placeholder]search.placeholder">
+                        </div>
+                        <div class="filter-actions">
+                            <button id="searchBtn" class="btn btn--primary" type="button">
+                                <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                                <span data-i18n="btn.refresh">Actualizar</span>
+                            </button>
+                            <button id="resetBtn" class="btn btn--danger btn--sm" type="button" title="Limpiar lista">
+                                <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje personalizado -->
+                    <div class="custom-message-box">
+                        <label for="customMsg">
+                            <i class="fas fa-comment-dots" aria-hidden="true"></i>
+                            <span data-i18n="contacts.custom_msg">Mensaje personalizado</span>
+                        </label>
+                        <textarea id="customMsg" rows="2" placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+
+                    <!-- Lista de números -->
+                    <div id="phoneList" class="numbers-grid" role="list" aria-busy="true">
+                        <div class="empty-state">
+                            <i class="fas fa-spinner fa-pulse" aria-hidden="true"></i>
+                            <span data-i18n="status.loading">Cargando números...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cargar más -->
+                <div class="load-more">
+                    <button id="loadMoreBtn" class="btn btn--outline" type="button" aria-label="Cargar más números">
+                        <i class="fas fa-plus-circle" aria-hidden="true"></i>
+                        <span data-i18n="btn.loadMore">Cargar más</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN: Generador ──────────────────────────────── -->
+        <section id="section-generator"
+                 class="app-section"
+                 aria-labelledby="generatorTitle"
+                 hidden>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="section-title" id="generatorTitle">
+                        <i class="fas fa-random" aria-hidden="true"></i>
+                        <span data-i18n="menu.generator">Generador</span>
+                    </h2>
+                </div>
+                <div class="section-content">
+                    <p class="section-desc" data-i18n="generator.desc">
+                        Genera números móviles cubanos de forma aleatoria para iniciar conversaciones anónimas.
+                    </p>
+                    <div class="generator-controls">
+                        <div class="input-group">
+                            <label for="genCount" data-i18n="generator.count_label">
+                                <i class="fas fa-hashtag" aria-hidden="true"></i>
+                                Cantidad a generar
+                            </label>
+                            <input type="number"
+                                   id="genCount"
+                                   name="genCount"
+                                   min="1" max="100"
+                                   value="20"
+                                   aria-label="Cantidad de números a generar">
+                        </div>
+                        <button id="generateBtn" class="btn btn--primary" type="button">
+                            <i class="fas fa-magic" aria-hidden="true"></i>
+                            <span data-i18n="generator.btn">Generar ahora</span>
+                        </button>
+                    </div>
+                    <div id="generatorResult" class="generator-result" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN: Favoritos ──────────────────────────────── -->
+        <section id="section-favorites"
+                 class="app-section"
+                 aria-labelledby="favoritesTitle"
+                 hidden>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="section-title" id="favoritesTitle">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <span data-i18n="menu.favorites">Favoritos</span>
+                    </h2>
+                    <div class="card-badge" id="favsCounter" aria-live="polite">0</div>
+                </div>
+                <div id="favoritesList" class="numbers-grid" role="list" aria-live="polite">
+                    <div class="empty-state">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <span data-i18n="favorites.empty">No tienes favoritos guardados aún.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN: Temas Visuales ────────────────────────── -->
+        <section id="section-themes"
+                 class="app-section"
+                 aria-labelledby="themesTitle"
+                 hidden>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="section-title" id="themesTitle">
+                        <i class="fas fa-palette" aria-hidden="true"></i>
+                        <span data-i18n="menu.themes">Temas Visuales</span>
+                    </h2>
+                </div>
+                <div class="themes-grid" role="list" aria-label="Temas disponibles">
+
+                    <button class="theme-card theme-card--active"
+                            data-theme="greenblue"
+                            type="button"
+                            role="listitem"
+                            aria-pressed="true">
+                        <div class="theme-preview theme-preview--greenblue"></div>
+                        <span class="theme-name" data-i18n="theme.greenblue">Verde / Azul</span>
+                        <span class="theme-check"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
+                    </button>
+
+                    <button class="theme-card"
+                            data-theme="neon"
+                            type="button"
+                            role="listitem"
+                            aria-pressed="false">
+                        <div class="theme-preview theme-preview--neon"></div>
+                        <span class="theme-name" data-i18n="theme.neon">Neón</span>
+                        <span class="theme-check"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
+                    </button>
+
+                    <button class="theme-card"
+                            data-theme="sunset"
+                            type="button"
+                            role="listitem"
+                            aria-pressed="false">
+                        <div class="theme-preview theme-preview--sunset"></div>
+                        <span class="theme-name" data-i18n="theme.sunset">Atardecer</span>
+                        <span class="theme-check"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
+                    </button>
+
+                    <button class="theme-card"
+                            data-theme="ocean"
+                            type="button"
+                            role="listitem"
+                            aria-pressed="false">
+                        <div class="theme-preview theme-preview--ocean"></div>
+                        <span class="theme-name" data-i18n="theme.ocean">Océano</span>
+                        <span class="theme-check"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
+                    </button>
+
+                    <button class="theme-card"
+                            data-theme="purple"
+                            type="button"
+                            role="listitem"
+                            aria-pressed="false">
+                        <div class="theme-preview theme-preview--purple"></div>
+                        <span class="theme-name" data-i18n="theme.purple">Púrpura</span>
+                        <span class="theme-check"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
+                    </button>
+
+                    <button class="theme-card"
+                            data-theme="random"
+                            type="button"
+                            role="listitem"
+                            aria-pressed="false">
+                        <div class="theme-preview theme-preview--random">
+                            <i class="fas fa-shuffle" aria-hidden="true"></i>
+                        </div>
+                        <span class="theme-name" data-i18n="theme.random">Aleatorio</span>
+                        <span class="theme-check"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN: Idioma ────────────────────────────────── -->
+        <section id="section-language"
+                 class="app-section"
+                 aria-labelledby="languageTitle"
+                 hidden>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="section-title" id="languageTitle">
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                        <span data-i18n="menu.language">Idioma</span>
+                    </h2>
+                </div>
+                <div class="language-list" role="list" aria-label="Idiomas disponibles">
+
+                    <button class="lang-card lang-card--active"
+                            data-lang="es"
+                            type="button"
+                            role="listitem"
+                            aria-pressed="true">
+                        <span class="lang-flag">🇪🇸</span>
+                        <div class="lang-info">
+                            <span class="lang-name">Español</span>
+                            <span class="lang-native">Español</span>
+                        </div>
+                        <span class="lang-check"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
+                    </button>
+
+                    <button class="lang-card"
+                            data-lang="en"
+                            type="button"
+                            role="listitem"
+                            aria-pressed="false">
+                        <span class="lang-flag">🇺🇸</span>
+                        <div class="lang-info">
+                            <span class="lang-name">English</span>
+                            <span class="lang-native">English</span>
+                        </div>
+                        <span class="lang-check"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN: Configuración ─────────────────────────── -->
+        <section id="section-settings"
+                 class="app-section"
+                 aria-labelledby="settingsTitle"
+                 hidden>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="section-title" id="settingsTitle">
+                        <i class="fas fa-sliders-h" aria-hidden="true"></i>
+                        <span data-i18n="menu.settings">Configuración</span>
+                    </h2>
+                </div>
+                <div class="settings-list">
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-name" data-i18n="settings.notifications">Notificaciones</span>
+                            <span class="setting-desc" data-i18n="settings.notifications_desc">Recibir alertas de nuevos números</span>
+                        </div>
+                        <label class="toggle-switch" aria-label="Activar notificaciones">
+                            <input type="checkbox" id="settingNotif" role="switch" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-name" data-i18n="settings.haptics">Vibración (haptics)</span>
+                            <span class="setting-desc" data-i18n="settings.haptics_desc">Retroalimentación táctil al copiar</span>
+                        </div>
+                        <label class="toggle-switch" aria-label="Activar vibración">
+                            <input type="checkbox" id="settingHaptics" role="switch" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item setting-item--danger">
+                        <div class="setting-info">
+                            <span class="setting-name" data-i18n="settings.clear_data">Limpiar datos</span>
+                            <span class="setting-desc" data-i18n="settings.clear_data_desc">Eliminar historial y favoritos guardados</span>
+                        </div>
+                        <button id="clearDataBtn" class="btn btn--danger btn--sm" type="button">
+                            <i class="fas fa-trash" aria-hidden="true"></i>
+                            <span data-i18n="settings.clear_btn">Limpiar</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN: Beta ──────────────────────────────────── -->
+        <section id="section-beta"
+                 class="app-section"
+                 aria-labelledby="betaTitle"
+                 hidden>
+            <div class="card card--beta">
+                <div class="card-header">
+                    <h2 class="section-title" id="betaTitle">
+                        <i class="fas fa-flask" aria-hidden="true"></i>
+                        <span data-i18n="menu.beta">Modo Beta</span>
+                    </h2>
+                    <span class="card-badge card-badge--beta">EXPERIMENTAL</span>
+                </div>
+                <div class="beta-content">
+                    <p class="section-desc" data-i18n="beta.description">
+                        Participa en características experimentales antes de su lanzamiento oficial.
+                    </p>
+                    
+                    <!-- Contenedor para las funciones beta inyectadas dinámicamente -->
+                    <div id="betaFeaturesSection" class="beta-features-list">
+                        <div class="empty-state">
+                            <i class="fas fa-spinner fa-pulse" aria-hidden="true"></i>
+                            <span>Cargando funciones beta...</span>
+                        </div>
+                    </div>
+
+                    <div class="beta-panel-actions" style="margin-top: 2rem;">
+                        <button id="betaExportDataSection" class="btn btn--secondary btn--small" type="button">
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                            <span>Exportar Datos</span>
+                        </button>
+                        <button id="betaResetFeaturesSection" class="btn btn--danger btn--small" type="button">
+                            <i class="fas fa-redo" aria-hidden="true"></i>
+                            <span>Resetear</span>
+                        </button>
+                    </div>
+
+                    <div class="beta-panel-footer" style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                        <p class="beta-version-info">
+                            <small id="betaVersionInfoSection"></small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN: Estadísticas ──────────────────────────── -->
+        <section id="section-stats"
+                 class="app-section"
+                 aria-labelledby="statsTitle"
+                 hidden>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="section-title" id="statsTitle">
+                        <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                        <span data-i18n="menu.stats">Estadísticas</span>
+                    </h2>
+                </div>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <i class="fas fa-phone-alt stat-icon" aria-hidden="true"></i>
+                        <div class="stat-value" id="statTotalGenerated">0</div>
+                        <div class="stat-label" data-i18n="stats.total_generated">Números generados</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-copy stat-icon" aria-hidden="true"></i>
+                        <div class="stat-value" id="statTotalCopied">0</div>
+                        <div class="stat-label" data-i18n="stats.total_copied">Números copiados</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fab fa-whatsapp stat-icon stat-icon--wa" aria-hidden="true"></i>
+                        <div class="stat-value" id="statWhatsappOpened">0</div>
+                        <div class="stat-label" data-i18n="stats.whatsapp_opened">WhatsApp abiertos</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fab fa-telegram stat-icon stat-icon--tg" aria-hidden="true"></i>
+                        <div class="stat-value" id="statTelegramOpened">0</div>
+                        <div class="stat-label" data-i18n="stats.telegram_opened">Telegram abiertos</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star stat-icon stat-icon--fav" aria-hidden="true"></i>
+                        <div class="stat-value" id="statFavorites">0</div>
+                        <div class="stat-label" data-i18n="stats.favorites">Favoritos guardados</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock stat-icon" aria-hidden="true"></i>
+                        <div class="stat-value" id="statSessionTime">0m</div>
+                        <div class="stat-label" data-i18n="stats.session_time">Tiempo de sesión</div>
+                    </div>
+                </div>
+                <div class="stats-actions">
+                    <button id="resetStatsBtn" class="btn btn--outline" type="button">
+                        <i class="fas fa-rotate-right" aria-hidden="true"></i>
+                        <span data-i18n="stats.reset">Reiniciar estadísticas</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN: Privacidad ────────────────────────────── -->
+        <section id="section-privacy" class="app-section" aria-labelledby="privacyTitle" hidden>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="section-title" id="privacyTitle">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        <span data-i18n="menu.privacy">Privacidad</span>
+                    </h2>
+                </div>
+                <div class="content-body">
+                    <p>En Contactos Anónimos, tu privacidad es nuestra prioridad absoluta.</p>
+                    <p>No recopilamos datos personales, números de teléfono reales de los usuarios ni registros de conversaciones. Toda la actividad se mantiene localmente en tu dispositivo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN: Términos ──────────────────────────────── -->
+        <section id="section-terms" class="app-section" aria-labelledby="termsTitle" hidden>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="section-title" id="termsTitle">
+                        <i class="fas fa-file-contract" aria-hidden="true"></i>
+                        <span data-i18n="menu.terms">Términos de Uso</span>
+                    </h2>
+                </div>
+                <div class="content-body">
+                    <p>Al usar esta plataforma, aceptas que:</p>
+                    <ul class="terms-list">
+                        <li>Los números son generados aleatoriamente.</li>
+                        <li>No nos hacemos responsables del uso que se les dé.</li>
+                        <li>Está prohibido el spam y el acoso.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── Footer ────────────────────────────────────────────── -->
+    <footer class="app-footer">
+        <nav class="footer-nav">
+            <div class="footer-brand">
+                <img src="src/assets/img/favicon.svg"
+                     alt="CA Logo"
+                     width="28" height="28"
+                     loading="lazy">
+                <span>Contactos Anónimos</span>
+            </div>
+        </nav>
+        <p class="footer-copy">
+            &copy; 2025 Contactos Anónimos &mdash; <span data-i18n="footer.disclaimer">Uso bajo tu responsabilidad</span>
+        </p>
+    </footer>
+
+</div><!-- /.container -->
+
+<!-- ── Toast de notificaciones ──────────────────────────────── -->
+<div id="toastMsg"
+     class="toast"
+     role="status"
+     aria-live="polite"
+     aria-atomic="true">
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODALES DE SISTEMA
+════════════════════════════════════════════════════════════ -->
+
+<!-- Modal: Carga de Permisos y Geolocalización -->
+<div id="loadingPermissionsModal"
+     class="modal-overlay modal-overlay--system"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="loadingTitle"
+     aria-hidden="false">
+    <div class="modal-content modal-content--center">
+        <div class="modal-spinner">
+            <i class="fas fa-spinner fa-pulse" aria-hidden="true"></i>
+        </div>
+        <h3 id="loadingTitle" class="modal-title" data-i18n="modal.loading.title">Verificando acceso...</h3>
+        <p class="modal-desc" data-i18n="modal.loading.desc">Solicitando permisos requeridos y verificando ubicación...</p>
+        <ul class="permission-list" aria-label="Permisos solicitados">
+            <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span data-i18n="perm.geolocation">Geolocalización</span></li>
+            <li><i class="fas fa-database" aria-hidden="true"></i> <span data-i18n="perm.storage">Almacenamiento</span></li>
+            <li><i class="fas fa-bell" aria-hidden="true"></i> <span data-i18n="perm.notifications">Notificaciones</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Modal: Acceso Bloqueado -->
+<div id="blockedAccessModal"
+     class="modal-overlay modal-overlay--system"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="blockedTitle"
+     aria-hidden="true">
+    <div class="modal-content modal-content--center modal-content--danger">
+        <div class="modal-icon modal-icon--danger">
+            <i class="fas fa-ban" aria-hidden="true"></i>
+        </div>
+        <h3 id="blockedTitle" class="modal-title modal-title--danger" data-i18n="modal.blocked.title">Acceso Denegado</h3>
+        <p class="modal-desc" data-i18n="modal.blocked.location">
+            Esta plataforma solo está disponible para usuarios en <strong>Cuba</strong>.
+        </p>
+        <p id="blockedReason" class="modal-reason"></p>
+        <p class="modal-hint" data-i18n="modal.blocked.hint">
+            Si crees que esto es un error, verifica tu ubicación y desactiva cualquier VPN o proxy.
+        </p>
+    </div>
+</div>
+
+<!-- Modal: Permisos Rechazados -->
+<div id="permissionsDeniedModal"
+     class="modal-overlay modal-overlay--system"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="permissionsTitle"
+     aria-hidden="true">
+    <div class="modal-content modal-content--center modal-content--warning">
+        <div class="modal-icon modal-icon--warning">
+            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+        </div>
+        <h3 id="permissionsTitle" class="modal-title modal-title--warning" data-i18n="modal.permissions.title">Permisos Requeridos</h3>
+        <p class="modal-desc" data-i18n="modal.permissions.content">
+            Para usar esta plataforma, necesitamos los siguientes permisos:
+        </p>
+        <ul class="permission-checklist" aria-label="Estado de permisos">
+            <li id="perm-geo">
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                <span data-i18n="perm.geolocation">Geolocalización</span>
+                <i class="fas fa-circle-question perm-status" aria-hidden="true"></i>
+            </li>
+            <li id="perm-storage">
+                <i class="fas fa-database" aria-hidden="true"></i>
+                <span data-i18n="perm.storage">Almacenamiento local</span>
+                <i class="fas fa-circle-question perm-status" aria-hidden="true"></i>
+            </li>
+            <li id="perm-notif">
+                <i class="fas fa-bell" aria-hidden="true"></i>
+                <span data-i18n="perm.notifications">Notificaciones</span>
+                <i class="fas fa-circle-question perm-status" aria-hidden="true"></i>
+            </li>
+        </ul>
+        <button id="retryPermissionsBtn" class="btn btn--primary btn--wide" type="button">
+            <i class="fas fa-rotate-right" aria-hidden="true"></i>
+            <span data-i18n="btn.retry">Reintentar</span>
+        </button>
+    </div>
+</div>
+
+<!-- Modal: Aceptar Términos (obligatorio) -->
+<div id="acceptTermsModal"
+     class="modal-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="acceptTitle"
+     aria-hidden="true">
+    <div class="modal-content modal-content--center accept-modal-content">
+        <div class="modal-icon modal-icon--brand">
+            <i class="fas fa-gavel" aria-hidden="true"></i>
+        </div>
+        <h3 id="acceptTitle" class="modal-title" data-i18n="modal.accept.title">Aviso de Acceso</h3>
+        <p class="modal-desc" data-i18n="modal.accept.desc">
+            Para continuar, debes leer y aceptar nuestra <strong>Política de Privacidad</strong> y <strong>Términos de Uso</strong>.
+        </p>
+        <div class="terms-summary">
+            <p data-i18n="modal.accept.summary">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                Todos los números son generados aleatoriamente. El uso de esta plataforma es bajo tu exclusiva responsabilidad. Prohibido el uso para spam, acoso o actividades ilegales.
+            </p>
+        </div>
+        <button id="acceptTermsBtn" class="btn btn--primary btn--wide" type="button">
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
+            <span data-i18n="btn.accept">Aceptar y continuar</span>
+        </button>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS
+     Orden: seguridad → geo → permisos → db → api → main → menú → PWA
+════════════════════════════════════════════════════════════ -->
+<script src="src/assets/js/security.js"              defer></script>
+<script src="src/assets/js/geo.js"                   defer></script>
+<script src="src/assets/js/permissions.js"           defer></script>
+<script src="src/assets/js/db.js"                    defer></script>
+<script src="src/assets/js/api.js"                   defer></script>
+<script src="src/assets/js/main.js"                  defer></script>
+<!-- Internacionalización y Beta -->
+<script src="src/assets/js/i18n.js"                  defer></script>
+<script src="src/assets/js/beta.js"                  defer></script>
+<script src="src/assets/js/advanced-api.js"          defer></script>
+<script src="src/assets/js/beta-panel.js"            defer></script>
+<!-- Seguridad Avanzada -->
+<script src="src/assets/js/geo-advanced.js"          defer></script>
+<script src="src/assets/js/permissions-advanced.js"  defer></script>
+<script src="src/assets/js/security-advanced.js"     defer></script>
+<!-- PWA y UI -->
+<script src="src/assets/js/pwa-security.js"          defer></script>
+<script src="src/assets/js/pwa-install.js"           defer></script>
+<script src="src/assets/js/ui-components.js"         defer></script>
+<script src="src/assets/js/menu.js"                  defer></script>
+<script src="src/assets/js/themes.js"                defer></script>
+<!-- Service Worker Registration (PWA) -->
+<script src="src/assets/js/sw-register.js"           defer></script>
 </body>
 </html>
